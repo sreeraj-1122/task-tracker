@@ -1,5 +1,9 @@
 const express = require("express");
-
+const validate = require("../validators/validate");
+const {
+  registerSchema,
+  loginSchema
+} = require("../validators/authValidator");
 const {
   register,
   login
@@ -7,7 +11,7 @@ const {
 
 const router = express.Router();
 
-router.post("/register", register);
-router.post("/login", login);
+router.post("/register", validate(registerSchema), register);
+router.post("/login", validate(loginSchema), login);
 
 module.exports = router;

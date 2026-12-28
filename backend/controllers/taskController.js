@@ -159,4 +159,13 @@ const getTaskSummary = async (req, res, next) => {
   }
 };
 
+module.exports = {
+  createTask,
+  getTasks,
+  getTaskById,
+  updateTask,
+  deleteTask,
+  getTaskSummary
+};
+
 
