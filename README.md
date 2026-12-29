@@ -48,4 +48,3 @@ Start the frontend:
 npm run dev
 ```
 
-Developed as a MERN Stack Task Tracker project.
