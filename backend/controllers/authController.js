@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 const register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
-
+    
     const existingUser = await User.findOne({ email });
 
     if (existingUser) {
@@ -39,7 +39,7 @@ const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email }).select("+password");
 
     if (!user) {
       return res.status(401).json({

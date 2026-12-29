@@ -20,6 +20,10 @@ router.get("/summary", getTaskSummary);
 
 router.route("/").post(validate(taskSchema), createTask).get(getTasks);
 
-router.route("/:id").get(validate(taskSchema), getTaskById).put(validate(taskSchema), updateTask).delete(deleteTask);
+router
+  .route("/:id")
+  .get(getTaskById)
+  .put(validate(taskSchema), updateTask)
+  .delete(deleteTask);
 
 module.exports = router;

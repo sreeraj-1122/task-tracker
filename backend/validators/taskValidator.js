@@ -17,7 +17,7 @@ const taskSchema = z.object({
     "high"
   ]).optional(),
 
-  dueDate: z.string().datetime()
+  dueDate: z.union([z.iso.date(), z.iso.datetime()])
 });
 
 module.exports = taskSchema;
