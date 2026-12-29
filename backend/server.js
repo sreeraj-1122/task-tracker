@@ -17,7 +17,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://task-tracker-api-eight.vercel.app",
+      "https://frontend-red-beta-93.vercel.app/",
     ],
     credentials: true,
   })
